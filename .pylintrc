@@ -1,20 +1,7 @@
 [MAIN]
 
 
-
-disable = C0114,
-          C0115,
-          C0116,
-          E0015,
-          W0703, # Catching too general exception Exception
-          R0801, # Too many branches
-          W0221, # No exception type(s) specified
-          C0289, 
-          C0321, # More than one statement on a single line
-
-
-
-
+disable = E0015
 
 # Analyse import fallback blocks. This can be used to support both Python 2 and
 # 3 compatible code, which means that the block might have code that exists
@@ -356,7 +343,7 @@ overgeneral-exceptions=builtins.BaseException,builtins.Exception
 expected-line-ending-format=
 
 # Regexp for a line that is allowed to be longer than the limit.
-ignore-long-lines=^\s*(# )?<?https?://\S+>?$
+ignore-long-lines=^\s* # )?<?https?://\S+>?$
 
 # Number of spaces of indent required inside a hanging or continued line.
 indent-after-paren=4
