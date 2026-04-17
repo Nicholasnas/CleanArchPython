@@ -1,0 +1,30 @@
+[tool.ruff]
+line-length = 88
+
+# As configurações de regras agora ficam aqui dentro
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Desativa avisos de docstring e asserts em arquivos de teste
+"*_test.py" = ["D", "S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.taskipy.tasks]
+# Roda o linter para verificar erros
+lint = 'ruff check .'
+
+# Roda o linter e corrige o que for possível automaticamente
+fix = 'ruff check . --fix'
+
+# Formata o código (espaçamentos, quebras de linha, etc)
+format = 'ruff format .'
+
+# Atalho para limpar o código: corrige e depois formata
+clean = 'task fix && task format'
+# Roda os testes com pytest, mostrando detalhes
+test = 'pytest -s -v'
