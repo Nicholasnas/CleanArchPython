@@ -10,6 +10,9 @@ ignore = ["E501"]
 # Desativa avisos de docstring e asserts em arquivos de teste
 "*_test.py" = ["D", "S101"]
 
+[tool.pytest.ini_options]
+pythonpath = "."
+
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
