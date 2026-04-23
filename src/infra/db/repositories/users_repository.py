@@ -1,7 +1,11 @@
-from src.infra.db.entities.users import Users
+from typing import List
+
+from src.data.interfaces.users_repository import UsersRepositoryInterface
+from src.domain.models.users import Users
+from src.infra.db.entities.users import Users as UsersEntity
 
 
-class UsersRepository:
+class UsersRepository(UsersRepositoryInterface):
     def __init__(self, connection_handler=None):
         self.connection_handler = connection_handler
 
@@ -15,11 +19,13 @@ class UsersRepository:
                 db.session.rollback()
                 raise Exception(f"Error inserting user: {str(e)}")
 
-    def select_user(self, first_name: int) -> any:
+    def select_user(self, first_name: int) -> List[Users]:
         with self.connection_handler as db:
             try:
                 users = (
-                    db.session.query(Users).filter(Users.first_name == first_name).all()
+                    db.session.query(UsersEntity)
+                    .filter(UsersEntity.first_name == first_name)
+                    .all()
                 )
                 return users
             except Exception as exception:
